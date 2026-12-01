@@ -79,6 +79,12 @@
   opacity: 0;
 }
 
+/* Hide OS cursor on /work — custom cursor speaks instead */
+.containerCursor,
+.containerCursor * {
+  cursor: none !important;
+}
+
 /* Luxury Studio Mirage Custom Cursor */
 .customCursor {
   position: fixed;
@@ -89,7 +95,7 @@
   pointer-events: none;
   z-index: 9999;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.25s ease;
   will-change: transform;
 }
 
@@ -113,7 +119,7 @@
     transparent 75%
   );
   mix-blend-mode: screen;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.25s ease;
   will-change: transform;
 }
 
@@ -140,20 +146,41 @@
   left: 0;
   width: 36px;
   height: 36px;
+  margin-left: -18px;
+  margin-top: -18px;
   border-radius: 50%;
   border: 1px solid rgba(255, 255, 255, 0.45);
-  transform: translate(-50%, -50%);
   background: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, transparent 70%);
   box-shadow: 0 0 12px rgba(255, 255, 255, 0.1);
   transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               height 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+              margin 0.3s cubic-bezier(0.16, 1, 0.3, 1),
               border-color 0.25s ease,
-              background 0.25s ease;
+              background 0.25s ease,
+              border-radius 0.25s ease;
+}
+
+.cursorLabel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.65);
 }
 
 .cursorInteractive .cursorRing {
   width: 60px;
   height: 60px;
+  margin-left: -30px;
+  margin-top: -30px;
   border-color: rgba(255, 255, 255, 0.9);
   background: rgba(255, 255, 255, 0.14);
   backdrop-filter: blur(4px);
@@ -166,19 +193,43 @@
   background: #ffffff;
 }
 
+.cursorDrag .cursorRing {
+  width: 52px;
+  height: 52px;
+  margin-left: -26px;
+  margin-top: -26px;
+  border-color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.cursorDrag .cursorLabel {
+  opacity: 1;
+}
+
 .cursorGrabbing .cursorRing {
   width: 48px;
   height: 24px;
+  margin-left: -24px;
+  margin-top: -12px;
   border-radius: 20px;
   border-color: rgba(255, 220, 114, 0.95);
   background: rgba(255, 220, 114, 0.2);
-  transform: translate(-50%, -50%);
+}
+
+.cursorGrabbing .cursorLabel {
+  opacity: 1;
+  color: #ffe08a;
 }
 
 @media (pointer: coarse), (hover: none) {
   .customCursor,
   .cursorFluidGlow {
     display: none !important;
+  }
+
+  .containerCursor,
+  .containerCursor * {
+    cursor: auto !important;
   }
 }
 
@@ -298,10 +349,16 @@
   opacity: 1;
 }
 
-@media (max-width: 768px) {
-  .navLink {
-    display: none;
-  }
+.overviewLink {
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.overviewLink:hover {
+  opacity: 1;
 }
 
 .contactBtnWrapper {
@@ -396,7 +453,8 @@
   inset: 0;
   z-index: 20;
   pointer-events: none;
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Opacity is scroll-driven in JS — CSS transitions cause lag */
+  transition: none;
 }
 
 .heroHidden {
@@ -558,7 +616,8 @@
   inset: 0;
   z-index: 20;
   pointer-events: none;
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  /* Opacity is scroll-driven in JS — CSS transitions cause lag */
+  transition: none;
 }
 
 .carouselHidden {
@@ -620,7 +679,97 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
+  /* Hit-testing owned by .carouselOverlay visibility / pointer-events */
+  pointer-events: none;
+}
+
+.bottomNav > * {
   pointer-events: auto;
+}
+
+/* Center: ← · EXPLORE WORK · → */
+.navCenterCluster {
+  position: absolute;
+  left: 50%;
+  bottom: 36px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.navCenterCluster > * {
+  pointer-events: auto;
+}
+
+.arrowBtn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(12, 12, 12, 0.72);
+  color: #ffffff;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease,
+    opacity 0.25s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+}
+
+.arrowBtn svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2;
+  fill: none;
+}
+
+.arrowBtn:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: scale(1.06);
+}
+
+.arrowBtn:disabled {
+  opacity: 0.28;
+  cursor: default;
+  transform: none;
+  pointer-events: none;
+}
+
+.exploreBtnInline {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 26px;
+  border-radius: 30px;
+  background: rgba(18, 18, 18, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+  white-space: nowrap;
+}
+
+.exploreBtnInline:hover {
+  background: rgba(35, 35, 35, 0.9);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
 }
 
 /* Homepage: prev · VIEW ALL WORK · next as one lower control cluster */
@@ -665,7 +814,7 @@
 
 @media (max-width: 768px) {
   .bottomNav {
-    padding: 0 20px 24px;
+    padding: 0 16px 24px;
   }
 
   .bottomNavEmbedded {
@@ -675,6 +824,21 @@
 
   .exploreBtnEmbedded {
     padding: 10px 18px;
+    font-size: 12px;
+  }
+
+  .navCenterCluster {
+    bottom: 22px;
+    gap: 8px;
+  }
+
+  .arrowBtn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .exploreBtnInline {
+    padding: 10px 16px;
     font-size: 12px;
   }
 }
@@ -705,6 +869,13 @@
 .nextButton:hover {
   opacity: 1;
   transform: translateY(-2px);
+}
+
+.nextButton:disabled {
+  opacity: 0.28;
+  cursor: default;
+  transform: none;
+  pointer-events: none;
 }
 
 .navLabel {
@@ -757,9 +928,22 @@
   .prevButton,
   .nextButton {
     min-width: auto;
+    padding: 10px 8px;
   }
   .navName {
-    display: none;
+    display: block;
+    font-size: 0.85rem;
+    max-width: 28vw;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .bottomNav {
+    padding: 0 16px 20px;
+    align-items: center;
+  }
+  .exploreBtn {
+    bottom: 18px;
   }
 }
 

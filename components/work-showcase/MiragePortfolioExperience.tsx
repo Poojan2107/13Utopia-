@@ -8,6 +8,7 @@ import React, {
   useCallback,
   useImperativeHandle,
 } from "react";
+import Link from "next/link";
 import * as THREE from "three";
 import { EffectComposer } from "three/examples/jsm/postprocessing/EffectComposer.js";
 import { RenderPass } from "three/examples/jsm/postprocessing/RenderPass.js";
@@ -22,6 +23,7 @@ import {
   SAND_FRAGMENT_SHADER,
   getLightDirs,
 } from "./mirageShaders";
+import { MirageProjectDetail } from "./MirageProjectDetail";
 import styles from "./MiragePortfolio.module.css";
 
 export interface PortfolioProject {
@@ -30,6 +32,11 @@ export interface PortfolioProject {
   video: string;
   image: string;
   link?: string;
+  year?: string;
+  client?: string;
+  role?: string;
+  description?: string;
+  gallery?: string[];
 }
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
@@ -39,6 +46,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     video: "/sites/studiomirage/videos/difc.mp4",
     image: "/sites/studiomirage/images/difc.jpg",
     link: "https://studiomirage.io/works/difc",
+    year: "2024",
+    client: "DIFC",
+    role: "Immersive Experience",
+    description:
+      "An immersive digital experience for Dubai International Financial Centre — atmosphere, architecture, and interactive storytelling for a landmark cultural edition.",
+    gallery: ["/sites/studiomirage/images/difc.jpg"],
   },
   {
     id: "margiela",
@@ -46,6 +59,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     video: "/sites/studiomirage/videos/margiela.mp4",
     image: "/sites/studiomirage/images/margiela.png",
     link: "https://studiomirage.io/works/margiela",
+    year: "2024",
+    client: "Maison Margiela",
+    role: "Digital Exhibition",
+    description:
+      "Haute-couture digital exhibition and interactive archive — a quiet, precise web experience that extends the house’s visual language into spatial storytelling.",
+    gallery: ["/sites/studiomirage/images/margiela.png"],
   },
   {
     id: "renault-trucks",
@@ -53,6 +72,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     video: "/sites/studiomirage/videos/renault-trucks.mp4",
     image: "/sites/studiomirage/images/renault.jpg",
     link: "https://studiomirage.io/works/renault-trucks",
+    year: "2023",
+    client: "Renault Trucks",
+    role: "Real-time 3D Configurator",
+    description:
+      "Real-time 3D interactive electric truck configurator — product exploration, lighting, and material response built for high-performance browser delivery.",
+    gallery: ["/sites/studiomirage/images/renault.jpg"],
   },
   {
     id: "omnicell-explorer",
@@ -60,6 +85,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     video: "/sites/studiomirage/videos/omnicell-explorer.mp4",
     image: "/sites/studiomirage/images/omnicell.jpg",
     link: "https://studiomirage.io/works/omnicell-explorer",
+    year: "2024",
+    client: "Omnicell",
+    role: "Spatial Simulation",
+    description:
+      "Healthcare robotics interactive spatial simulation — clarifying complex systems through guided 3D exploration and clear visual hierarchy.",
+    gallery: ["/sites/studiomirage/images/omnicell.jpg"],
   },
   {
     id: "ubisoft",
@@ -67,6 +98,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     video: "/sites/studiomirage/videos/ubisoft.mp4",
     image: "/sites/studiomirage/images/ubisoft.png",
     link: "https://studiomirage.io/works/ubisoft",
+    year: "2023",
+    client: "Ubisoft",
+    role: "Interactive Campaign",
+    description:
+      "Interactive gaming campaign experience — cinematic motion, world atmosphere, and playful UI crafted for a flagship Assassin’s Creed moment.",
+    gallery: ["/sites/studiomirage/images/ubisoft.png"],
   },
   {
     id: "tasmim",
@@ -74,6 +111,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     video: "/sites/studiomirage/videos/tasmim.mp4",
     image: "/sites/studiomirage/images/tasmim.png",
     link: "https://studiomirage.io/works/tasmim",
+    year: "2024",
+    client: "Tasmim",
+    role: "Platform Experience",
+    description:
+      "Middle Eastern creative design conference platform — bold typography, cultural rhythm, and a digital stage for speakers, talks, and discovery.",
+    gallery: ["/sites/studiomirage/images/tasmim.png"],
   },
   {
     id: "sopra-banking",
@@ -81,6 +124,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     video: "/sites/studiomirage/videos/sopra-banking.mp4",
     image: "/sites/studiomirage/images/sopra.png",
     link: "https://studiomirage.io/works/sopra-banking",
+    year: "2023",
+    client: "Sopra Banking Software",
+    role: "Fintech Web Platform",
+    description:
+      "High-performance financial technology web platform — clarity, motion restraint, and interface craft for a complex product narrative.",
+    gallery: ["/sites/studiomirage/images/sopra.png"],
   },
   {
     id: "caisse-des-depots",
@@ -88,6 +137,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     video: "/sites/studiomirage/videos/caisse-des-depots.mp4",
     image: "/sites/studiomirage/images/caisse.jpg",
     link: "https://studiomirage.io/works/caisse-des-depots",
+    year: "2024",
+    client: "Caisse des Dépôts",
+    role: "Institutional Digital",
+    description:
+      "Institutional digital transformation platform — trustworthy structure, refined motion, and a contemporary presence for a historic institution.",
+    gallery: ["/sites/studiomirage/images/caisse.jpg"],
   },
   {
     id: "jinns",
@@ -95,6 +150,12 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     video: "/sites/studiomirage/videos/jinns.mp4",
     image: "/sites/studiomirage/images/jinns.png",
     link: "https://studiomirage.io/works/jinns",
+    year: "2024",
+    client: "Jinns",
+    role: "WebGL Cinematic",
+    description:
+      "Real-time WebGL cinematic 3D journey — product as spectacle, with light, material, and camera choreography designed for the browser.",
+    gallery: ["/sites/studiomirage/images/jinns.png"],
   },
   {
     id: "biotherm",
@@ -102,11 +163,42 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
     video: "/sites/studiomirage/videos/biotherm.mp4",
     image: "/sites/studiomirage/images/ubisoft.png",
     link: "https://studiomirage.io/works/biotherm",
+    year: "2023",
+    client: "Biotherm",
+    role: "Interactive Brand Experience",
+    description:
+      "Biotech luxury skincare interactive experience — science-led storytelling with sensory motion and a clean, elevated interface language.",
+    gallery: ["/sites/studiomirage/images/ubisoft.png"],
   },
 ];
 
 const NUM_SCREENS = PORTFOLIO_PROJECTS.length;
 const ANGLE_STEP = (Math.PI * 2) / NUM_SCREENS;
+/** Ring turn per card — positive so index+1 arrives from the right */
+const RING_TURN = ANGLE_STEP;
+/** Full loop — continuous ring never rebases across this discontinuity */
+const RING_PERIOD = NUM_SCREENS * RING_TURN;
+
+function wrapIndex(i: number): number {
+  return ((i % NUM_SCREENS) + NUM_SCREENS) % NUM_SCREENS;
+}
+
+function indexFromRingAngle(angle: number): number {
+  return wrapIndex(Math.round(angle / RING_TURN));
+}
+
+/** Keep continuous angle; land on the nearest turn matching `index`. */
+function snapRingAngle(angle: number, index: number): number {
+  const canonical = wrapIndex(index) * RING_TURN;
+  const k = Math.round((angle - canonical) / RING_PERIOD);
+  return canonical + k * RING_PERIOD;
+}
+
+/** /work page scroll timeline (non-embedded) */
+const WORK_DIVE_START = 0.22;
+const WORK_DIVE_END = 0.42;
+const WORK_CARD_START = 0.42;
+const WORK_CARD_END = 1.0;
 
 function clamp01(t: number): number {
   return Math.max(0, Math.min(1, t));
@@ -115,6 +207,34 @@ function clamp01(t: number): number {
 function smootherstep(edge0: number, edge1: number, x: number): number {
   const t = clamp01((x - edge0) / Math.max(1e-6, edge1 - edge0));
   return t * t * t * (t * (t * 6 - 15) + 10);
+}
+
+function workProgressForCard(index: number): number {
+  const i = Math.max(0, Math.min(NUM_SCREENS - 1, index));
+  if (NUM_SCREENS <= 1) return WORK_CARD_START;
+  return (
+    WORK_CARD_START +
+    (i / (NUM_SCREENS - 1)) * (WORK_CARD_END - WORK_CARD_START)
+  );
+}
+
+function mapWorkProgress(p: number) {
+  const progress = clamp01(p);
+  const heroBlend = 1 - smootherstep(WORK_DIVE_START, WORK_DIVE_END, progress);
+  let floatIndex = 0;
+  if (progress >= WORK_CARD_START) {
+    const scrub =
+      (progress - WORK_CARD_START) / (WORK_CARD_END - WORK_CARD_START);
+    floatIndex = clamp01(scrub) * (NUM_SCREENS - 1);
+  }
+  const titleLock =
+    smootherstep(WORK_DIVE_END - 0.02, WORK_DIVE_END + 0.06, progress) *
+    (1 - smootherstep(0.97, 1, progress) * 0.15);
+  const idx = Math.max(
+    0,
+    Math.min(NUM_SCREENS - 1, Math.round(floatIndex))
+  );
+  return { heroBlend, floatIndex, titleLock, idx, progress };
 }
 
 export type MiragePortfolioExperienceProps = {
@@ -140,6 +260,9 @@ export const MiragePortfolioExperience = forwardRef<
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
+  const cursorRef = useRef<HTMLDivElement>(null);
+  const cursorGlowRef = useRef<HTMLDivElement>(null);
+  const cursorLabelRef = useRef<HTMLSpanElement>(null);
   const embeddedRef = useRef(embedded);
   embeddedRef.current = embedded;
   const wakeLoopRef = useRef<(() => void) | null>(null);
@@ -147,6 +270,9 @@ export const MiragePortfolioExperience = forwardRef<
   // Homepage starts in UTOPIANVERSE hero; /work defaults to hero too
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [isHomeMode, setIsHomeMode] = useState(true);
+  const [detailIndex, setDetailIndex] = useState<number | null>(null);
+  const detailOpenRef = useRef(false);
+  detailOpenRef.current = detailIndex !== null;
 
   const heroOverlayRef = useRef<HTMLDivElement>(null);
   const carouselOverlayRef = useRef<HTMLDivElement>(null);
@@ -177,6 +303,16 @@ export const MiragePortfolioExperience = forwardRef<
     riverImpact: 0,
     /** 0-1 fade-in animation progress when landing on Utopianverse sequence */
     introTextFade: 0,
+    /** /work continuous scroll progress 0–1 (hero → dive → cards) */
+    pageProgress: 0,
+    /** /work target progress for smooth lerp / button seeks */
+    targetPageProgress: 0,
+    /** /work wheel momentum */
+    scrollVelocity: 0,
+    /** /work derived hero blend (1 = UTOPIANVERSE, 0 = eye-level) */
+    workHeroBlend: 1,
+    /** /work title visibility */
+    workTitleLock: 0,
     activeSlideIndex: 0,
     targetRotationY: 0,
     currentRotationY: 0,
@@ -191,9 +327,89 @@ export const MiragePortfolioExperience = forwardRef<
     wheelAccum: 0,
     /** True while a programmatic card step is in flight — blocks stacked steps */
     stepLocked: false,
+    /** /work: ignore magnetic snap while a button/keyboard seek is easing */
+    seekLocked: false,
+    /**
+     * /work: when true, targetRotationY is owned by ring stepping (endless loop)
+     * and must not be overwritten from pageProgress floatIndex.
+     */
+    ringNavLock: false,
     /** Latch: dive→showcase handoff already normalized rotation */
     diveHandoffDone: false,
   });
+
+  const syncWorkUiFromProgress = useCallback((progress: number) => {
+    const mapped = mapWorkProgress(progress);
+    const s = stateRef.current;
+    s.pageProgress = mapped.progress;
+    s.workHeroBlend = mapped.heroBlend;
+    s.workTitleLock = mapped.titleLock;
+    if (!s.ringNavLock) {
+      s.targetRotationY = mapped.floatIndex * RING_TURN;
+    }
+    s.activeSlideIndex = mapped.idx;
+    const inHero = mapped.heroBlend > 0.55;
+    s.isHomeMode = inHero;
+    setIsHomeMode((prev) => (prev === inHero ? prev : inHero));
+    setActiveSlideIndex((prev) => (prev === mapped.idx ? prev : mapped.idx));
+  }, []);
+
+  const seekWorkProgress = useCallback(
+    (progress: number, immediate = false) => {
+      if (embeddedRef.current) return;
+      const p = clamp01(progress);
+      const s = stateRef.current;
+      s.targetPageProgress = p;
+      s.scrollVelocity = 0;
+      s.seekLocked = true;
+      s.ringNavLock = false;
+      if (immediate) {
+        // Land timeline/UI on the card immediately; ring eases, but catch up fast
+        syncWorkUiFromProgress(p);
+        s.currentRotationY +=
+          (s.targetRotationY - s.currentRotationY) * 0.55;
+      } else {
+        // Jump partway so dive/CTA feels responsive, then ease the rest
+        s.pageProgress += (p - s.pageProgress) * 0.42;
+        syncWorkUiFromProgress(s.pageProgress);
+      }
+      wakeLoopRef.current?.();
+    },
+    [syncWorkUiFromProgress]
+  );
+
+  /**
+   * Endless ring step for /work — never stops at first/last card.
+   * Ring order: NEXT = lower index (DIFC → Biotherm → …), PREV = higher index.
+   * @param dir +1 = NEXT, -1 = PREV
+   */
+  const stepRing = useCallback(
+    (dir: 1 | -1) => {
+      if (embeddedRef.current) return;
+      const s = stateRef.current;
+      if (s.workHeroBlend > 0.55) {
+        if (dir === 1) seekWorkProgress(workProgressForCard(0));
+        return;
+      }
+      // Index steps opposite array order so NEXT lands on Biotherm from DIFC
+      const indexDir = (dir === 1 ? -1 : 1) as 1 | -1;
+      const cur = s.activeSlideIndex;
+      const next = wrapIndex(cur + indexDir);
+      s.activeSlideIndex = next;
+      s.ringNavLock = true;
+      s.diveHandoffDone = true;
+      s.seekLocked = true;
+      s.scrollVelocity = 0;
+      // Stack on target (not lagged current) so rapid NEXT/PREV keep wrapping
+      s.targetRotationY += indexDir * RING_TURN;
+      s.targetPageProgress = workProgressForCard(next);
+      s.pageProgress = s.targetPageProgress;
+      s.workTitleLock = 1;
+      setActiveSlideIndex(next);
+      wakeLoopRef.current?.();
+    },
+    [seekWorkProgress]
+  );
 
   const applyApproachProgress = useCallback((progress: number) => {
     if (!embeddedRef.current) return;
@@ -290,10 +506,11 @@ export const MiragePortfolioExperience = forwardRef<
   );
 
   const currentProject = PORTFOLIO_PROJECTS[activeSlideIndex];
+  // NEXT walks backward in the array (DIFC → Biotherm); PREV walks forward
   const prevProject =
-    PORTFOLIO_PROJECTS[(activeSlideIndex - 1 + NUM_SCREENS) % NUM_SCREENS];
-  const nextProject =
     PORTFOLIO_PROJECTS[(activeSlideIndex + 1) % NUM_SCREENS];
+  const nextProject =
+    PORTFOLIO_PROJECTS[(activeSlideIndex - 1 + NUM_SCREENS) % NUM_SCREENS];
 
   // Smooth project-title handoff (slide + blur) — not a hard text swap
   useEffect(() => {
@@ -308,10 +525,10 @@ export const MiragePortfolioExperience = forwardRef<
     }
 
     const prevIdx = lastTitleIndexRef.current;
-    let dir = activeSlideIndex >= prevIdx ? 1 : -1;
-    // Wrap around the ring
-    if (prevIdx === NUM_SCREENS - 1 && activeSlideIndex === 0) dir = 1;
-    if (prevIdx === 0 && activeSlideIndex === NUM_SCREENS - 1) dir = -1;
+    // Title motion follows NEXT direction (index descending: DIFC → Biotherm)
+    let dir = activeSlideIndex <= prevIdx ? 1 : -1;
+    if (prevIdx === 0 && activeSlideIndex === NUM_SCREENS - 1) dir = 1;
+    if (prevIdx === NUM_SCREENS - 1 && activeSlideIndex === 0) dir = -1;
 
     back.textContent = nextTitle;
     back.style.transition = "none";
@@ -341,53 +558,85 @@ export const MiragePortfolioExperience = forwardRef<
   }, [currentProject.title, activeSlideIndex]);
 
   const handleEnterCarousel = useCallback(() => {
-    stateRef.current.isHomeMode = false;
-    setIsHomeMode(false);
-  }, []);
+    if (embeddedRef.current) {
+      stateRef.current.isHomeMode = false;
+      setIsHomeMode(false);
+      return;
+    }
+    seekWorkProgress(workProgressForCard(0));
+  }, [seekWorkProgress]);
 
   const handleEnterHero = useCallback(() => {
-    stateRef.current.isHomeMode = true;
-    setIsHomeMode(true);
-  }, []);
+    if (embeddedRef.current) {
+      stateRef.current.isHomeMode = true;
+      setIsHomeMode(true);
+      return;
+    }
+    seekWorkProgress(0);
+  }, [seekWorkProgress]);
 
   const requestCardStep = useCallback((index: number) => {
-    const i = Math.max(0, Math.min(NUM_SCREENS - 1, index));
+    const i = wrapIndex(index);
     const s = stateRef.current;
     if (embeddedRef.current && s.stepLocked) return;
     if (i === s.activeSlideIndex && embeddedRef.current) return;
 
-    s.activeSlideIndex = i;
-    s.targetRotationY = i * ANGLE_STEP;
-    setActiveSlideIndex(i);
     if (embeddedRef.current) {
+      s.activeSlideIndex = i;
+      s.targetRotationY = i * ANGLE_STEP;
+      setActiveSlideIndex(i);
       s.stepLocked = true;
       window.dispatchEvent(
         new CustomEvent("mirage-card-step", { detail: { index: i } })
       );
+      return;
     }
+
+    // Shortest-path ring seek (side panel click / detail sheet) — wraps endlessly
+    const cur = indexFromRingAngle(s.targetRotationY);
+    let step = i - cur;
+    if (step > NUM_SCREENS / 2) step -= NUM_SCREENS;
+    if (step < -NUM_SCREENS / 2) step += NUM_SCREENS;
+    if (step === 0) {
+      s.activeSlideIndex = i;
+      setActiveSlideIndex(i);
+      return;
+    }
+
+    s.activeSlideIndex = i;
+    s.ringNavLock = true;
+    s.diveHandoffDone = true;
+    s.seekLocked = true;
+    s.scrollVelocity = 0;
+    s.targetRotationY += step * RING_TURN;
+    s.targetPageProgress = workProgressForCard(i);
+    s.pageProgress = s.targetPageProgress;
+    s.workTitleLock = 1;
+    setActiveSlideIndex(i);
+    wakeLoopRef.current?.();
   }, []);
 
   const handlePrevSlide = useCallback(() => {
-    const cur = stateRef.current.activeSlideIndex;
+    const s = stateRef.current;
     if (embeddedRef.current) {
-      if (cur <= 0 || stateRef.current.stepLocked) return;
-      requestCardStep(cur - 1);
+      // Endless wrap — PREV = higher index (DIFC → Margiela)
+      if (s.stepLocked) return;
+      requestCardStep(s.activeSlideIndex + 1);
       return;
     }
-    const nextIdx = (cur - 1 + NUM_SCREENS) % NUM_SCREENS;
-    requestCardStep(nextIdx);
-  }, [requestCardStep]);
+    stepRing(-1);
+  }, [requestCardStep, stepRing]);
 
   const handleNextSlide = useCallback(() => {
-    const cur = stateRef.current.activeSlideIndex;
+    const s = stateRef.current;
     if (embeddedRef.current) {
-      if (cur >= NUM_SCREENS - 1 || stateRef.current.stepLocked) return;
-      requestCardStep(cur + 1);
+      // Endless wrap — NEXT = lower index (DIFC → Biotherm)
+      if (s.stepLocked) return;
+      requestCardStep(s.activeSlideIndex - 1);
       return;
     }
-    const nextIdx = (cur + 1) % NUM_SCREENS;
-    requestCardStep(nextIdx);
-  }, [requestCardStep]);
+    stepRing(1);
+  }, [requestCardStep, stepRing]);
 
   // Homepage unlocks step gate when scroll animation finishes
   useEffect(() => {
@@ -400,11 +649,28 @@ export const MiragePortfolioExperience = forwardRef<
     return () => window.removeEventListener("mirage-card-step-done", onDone);
   }, [embedded]);
 
+  const openProjectDetail = useCallback((index?: number) => {
+    if (embeddedRef.current) return;
+    const i =
+      typeof index === "number"
+        ? Math.max(0, Math.min(NUM_SCREENS - 1, index))
+        : stateRef.current.activeSlideIndex;
+    setDetailIndex(i);
+    // Keep carousel parked on the opened project
+    seekWorkProgress(workProgressForCard(i), true);
+  }, [seekWorkProgress]);
+
+  const closeProjectDetail = useCallback(() => {
+    setDetailIndex(null);
+  }, []);
+
   const handlersRef = useRef({
     enterCarousel: handleEnterCarousel,
     enterHero: handleEnterHero,
     prev: handlePrevSlide,
     next: handleNextSlide,
+    goToIndex: requestCardStep,
+    openDetail: openProjectDetail,
   });
   useEffect(() => {
     handlersRef.current = {
@@ -412,12 +678,23 @@ export const MiragePortfolioExperience = forwardRef<
       enterHero: handleEnterHero,
       prev: handlePrevSlide,
       next: handleNextSlide,
+      goToIndex: requestCardStep,
+      openDetail: openProjectDetail,
     };
-  }, [handleEnterCarousel, handleEnterHero, handlePrevSlide, handleNextSlide]);
+  }, [
+    handleEnterCarousel,
+    handleEnterHero,
+    handlePrevSlide,
+    handleNextSlide,
+    requestCardStep,
+    openProjectDetail,
+  ]);
 
   // Keyboard — /work full control; homepage only while showcase is locked in
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      // Detail sheet owns Escape / arrows while open
+      if (detailOpenRef.current) return;
       const h = handlersRef.current;
       if (embedded) {
         if (stateRef.current.riverHeroBlend > 0.05) return;
@@ -432,21 +709,24 @@ export const MiragePortfolioExperience = forwardRef<
         return;
       }
       if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") {
-        if (stateRef.current.isHomeMode) h.enterCarousel();
-        else h.next();
+        e.preventDefault();
+        h.next();
       } else if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") {
-        if (!stateRef.current.isHomeMode) h.prev();
-      } else if (e.key === "ArrowDown" || e.key === " " || e.key === "Enter") {
-        if (stateRef.current.isHomeMode) h.enterCarousel();
-        else h.next();
-      } else if (e.key === "ArrowUp" || e.key === "Escape") {
-        if (!stateRef.current.isHomeMode) {
-          if (stateRef.current.activeSlideIndex === 0 || e.key === "Escape") {
-            h.enterHero();
-          } else {
-            h.prev();
-          }
-        }
+        e.preventDefault();
+        h.prev();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        if (stateRef.current.workHeroBlend > 0.55) h.enterCarousel();
+        else h.openDetail();
+      } else if (e.key === "ArrowDown" || e.key === " ") {
+        e.preventDefault();
+        h.next();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        h.prev();
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        h.enterHero();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -774,6 +1054,7 @@ export const MiragePortfolioExperience = forwardRef<
       ];
 
       const mesh = new THREE.Mesh(screenBoxGeo, materials);
+      // Negative angle: with positive RING_TURN, index+1 sits to the right
       const angle = -idx * ANGLE_STEP;
       mesh.position.set(
         Math.sin(angle) * radius,
@@ -815,46 +1096,99 @@ export const MiragePortfolioExperience = forwardRef<
     const wheelCenterNdc = new THREE.Vector3();
 
     // 7. Interactive Physics & Wheel / Drag Navigation
-    const WHEEL_COOLDOWN_MS = 620;
-    const WHEEL_STEP_THRESHOLD = 48;
-
     const handleWheel = (e: WheelEvent) => {
-      const now = performance.now();
       const st = stateRef.current;
       const delta =
         Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      const h = handlersRef.current;
 
       // Homepage showcase: Lenis & ScrollTrigger naturally drive the river timeline smoothly.
       // Do NOT hijack or preventDefault the wheel!
       if (embeddedRef.current) return;
+      if (detailOpenRef.current) return;
 
-      if (now - st.lastWheelAt < 380) {
-        e.preventDefault();
-        return;
-      }
-      if (Math.abs(delta) < 12) return;
+      if (Math.abs(delta) < 1.5) return;
 
       e.preventDefault();
-      st.lastWheelAt = now;
+      st.lastWheelAt = performance.now();
 
-      if (delta > 0) {
-        if (st.isHomeMode) h.enterCarousel();
-        else h.next();
-      } else if (!st.isHomeMode) {
-        if (st.activeSlideIndex === 0) h.enterHero();
-        else h.prev();
-      }
+      // Pixel / line / page delta normalization → continuous progress velocity
+      let dy = delta;
+      if (e.deltaMode === 1) dy *= 16;
+      if (e.deltaMode === 2) dy *= window.innerHeight;
+
+      // Stronger while diving so the hero→sand swoop feels intentional
+      const diveBoost =
+        st.workHeroBlend > 0.05 && st.workHeroBlend < 0.95 ? 1.35 : 1;
+      st.scrollVelocity += (dy / 900) * diveBoost;
+      st.scrollVelocity = Math.max(-0.085, Math.min(0.085, st.scrollVelocity));
+      wakeLoopRef.current?.();
     };
 
     const pointerRoot = isEmbedded ? container : window;
+    const raycaster = new THREE.Raycaster();
+    const pointerNdc = new THREE.Vector2();
+    let pointerDownX = 0;
+    let pointerDownY = 0;
+    let hoveredPanelIdx = -1;
+    let lastCursorMode = "";
+
+    const setCursorMode = (
+      mode: "hidden" | "default" | "interactive" | "drag" | "view" | "grabbing"
+    ) => {
+      const cur = cursorRef.current;
+      const glow = cursorGlowRef.current;
+      const label = cursorLabelRef.current;
+      if (!cur || !glow) return;
+      if (mode === lastCursorMode) return;
+      lastCursorMode = mode;
+
+      const show = mode !== "hidden";
+      cur.classList.toggle(styles.cursorVisible, show);
+      glow.classList.toggle(styles.cursorVisible, show);
+      cur.classList.toggle(styles.cursorInteractive, mode === "interactive" || mode === "view");
+      cur.classList.toggle(styles.cursorDrag, mode === "drag");
+      cur.classList.toggle(styles.cursorGrabbing, mode === "grabbing");
+
+      if (label) {
+        const text =
+          mode === "grabbing"
+            ? "DRAG"
+            : mode === "view"
+              ? "VIEW"
+              : mode === "drag"
+                ? "DRAG"
+                : mode === "interactive"
+                  ? ""
+                  : "";
+        label.textContent = text;
+        label.style.opacity = text ? "1" : "0";
+      }
+    };
+
+    const hitPanelIndex = (clientX: number, clientY: number) => {
+      const rect = container.getBoundingClientRect();
+      const w = Math.max(1, rect.width);
+      const h = Math.max(1, rect.height);
+      pointerNdc.x = ((clientX - rect.left) / w) * 2 - 1;
+      pointerNdc.y = -((clientY - rect.top) / h) * 2 + 1;
+      raycaster.setFromCamera(pointerNdc, camera);
+      const hits = raycaster.intersectObjects(screenMeshes, false);
+      if (!hits.length) return -1;
+      const mesh = hits[0].object as THREE.Mesh;
+      return screenMeshes.indexOf(mesh);
+    };
 
     const handleMouseDown = (e: MouseEvent) => {
       if (embeddedRef.current) return;
+      if (detailOpenRef.current) return;
       if ((e.target as HTMLElement)?.closest("button, a")) return;
       stateRef.current.isDragging = true;
       stateRef.current.dragLastX = e.clientX;
       stateRef.current.dragDeltaX = 0;
+      stateRef.current.scrollVelocity = 0;
+      pointerDownX = e.clientX;
+      pointerDownY = e.clientY;
+      setCursorMode("grabbing");
     };
 
     const handleMouseMove = (e: MouseEvent) => {
@@ -874,43 +1208,138 @@ export const MiragePortfolioExperience = forwardRef<
       stateRef.current.targetMouseY =
         (e.clientY / window.innerHeight - 0.5) * 2;
 
-      if (!stateRef.current.isDragging) return;
-
-      const dx = e.clientX - stateRef.current.dragLastX;
-      stateRef.current.dragDeltaX += dx;
-      stateRef.current.dragLastX = e.clientX;
-
-      if (!stateRef.current.isHomeMode) {
-        stateRef.current.targetRotationY -=
-          (dx / Math.max(window.innerWidth, 1)) * Math.PI * 1.5;
+      // Custom cursor follow
+      const cur = cursorRef.current;
+      const glow = cursorGlowRef.current;
+      if (cur) {
+        cur.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
       }
-    };
+      if (glow) {
+        glow.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0)`;
+      }
 
-    const handleMouseUp = () => {
-      if (embeddedRef.current) return;
-      if (!stateRef.current.isDragging) return;
-      stateRef.current.isDragging = false;
+      const overUi = !!(e.target as HTMLElement)?.closest(
+        "button, a, [data-cursor]"
+      );
 
-      if (stateRef.current.isHomeMode) {
-        if (Math.abs(stateRef.current.dragDeltaX) > 55) {
-          handlersRef.current.enterCarousel();
+      if (stateRef.current.isDragging) {
+        const dx = e.clientX - stateRef.current.dragLastX;
+        stateRef.current.dragDeltaX += dx;
+        stateRef.current.dragLastX = e.clientX;
+        setCursorMode("grabbing");
+
+        const st = stateRef.current;
+        if (st.workHeroBlend > 0.55) return;
+
+        // Drag turns the endless ring (no clamp / no end)
+        const angleDelta =
+          (-dx / Math.max(window.innerWidth, 1)) *
+          (NUM_SCREENS - 1) *
+          RING_TURN *
+          1.15;
+        st.ringNavLock = true;
+        st.diveHandoffDone = true;
+        st.seekLocked = true;
+        st.targetRotationY += angleDelta;
+        st.currentRotationY = st.targetRotationY;
+        const ni = indexFromRingAngle(st.targetRotationY);
+        st.targetPageProgress = workProgressForCard(ni);
+        st.pageProgress = st.targetPageProgress;
+        st.workTitleLock = 1;
+        if (ni !== st.activeSlideIndex) {
+          st.activeSlideIndex = ni;
+          setActiveSlideIndex(ni);
         }
         return;
       }
 
-      const snapIndex = Math.round(
-        stateRef.current.targetRotationY / ANGLE_STEP
+      if (overUi) {
+        hoveredPanelIdx = -1;
+        setCursorMode("interactive");
+        return;
+      }
+
+      const st = stateRef.current;
+      if (st.workHeroBlend > 0.55) {
+        hoveredPanelIdx = -1;
+        setCursorMode("drag");
+        return;
+      }
+
+      const hit = hitPanelIndex(e.clientX, e.clientY);
+      hoveredPanelIdx = hit;
+      if (hit >= 0) {
+        setCursorMode(hit === st.activeSlideIndex ? "view" : "drag");
+      } else {
+        setCursorMode("drag");
+      }
+    };
+
+    const handleMouseUp = (e: MouseEvent) => {
+      if (embeddedRef.current) return;
+      if (!stateRef.current.isDragging) return;
+      stateRef.current.isDragging = false;
+
+      const st = stateRef.current;
+      const dragDist = Math.hypot(
+        e.clientX - pointerDownX,
+        e.clientY - pointerDownY
       );
-      const normalizedIndex =
-        ((snapIndex % NUM_SCREENS) + NUM_SCREENS) % NUM_SCREENS;
-      stateRef.current.targetRotationY = snapIndex * ANGLE_STEP;
-      stateRef.current.activeSlideIndex = normalizedIndex;
-      setActiveSlideIndex(normalizedIndex);
+
+      if (st.workHeroBlend > 0.55) {
+        if (Math.abs(st.dragDeltaX) > 55 || dragDist > 55) {
+          handlersRef.current.enterCarousel();
+        } else if (dragDist < 10) {
+          // Tap hero → dive into carousel
+          handlersRef.current.enterCarousel();
+        }
+        setCursorMode("drag");
+        return;
+      }
+
+      // Click (not drag): raycast panel navigation / open detail
+      if (dragDist < 12) {
+        const hit = hitPanelIndex(e.clientX, e.clientY);
+        if (hit >= 0) {
+          if (hit === st.activeSlideIndex) {
+            handlersRef.current.openDetail(hit);
+          } else {
+            handlersRef.current.goToIndex(hit);
+          }
+          setCursorMode(hit === st.activeSlideIndex ? "view" : "drag");
+          return;
+        }
+      }
+
+      // Snap to nearest card on the continuous ring after drag
+      st.seekLocked = false;
+      const nearest = Math.round(st.targetRotationY / RING_TURN);
+      st.targetRotationY = nearest * RING_TURN;
+      const ni = wrapIndex(nearest);
+      st.targetPageProgress = workProgressForCard(ni);
+      st.pageProgress = st.targetPageProgress;
+      st.ringNavLock = true;
+      st.activeSlideIndex = ni;
+      setActiveSlideIndex(ni);
+      setCursorMode("drag");
+    };
+
+    const handleMouseLeave = () => {
+      if (embeddedRef.current) return;
+      setCursorMode("hidden");
+    };
+
+    const handleMouseEnter = () => {
+      if (embeddedRef.current) return;
+      setCursorMode(
+        stateRef.current.workHeroBlend > 0.55 ? "drag" : "drag"
+      );
     };
 
     let touchStartX = 0;
     let touchStartY = 0;
     let touchLastX = 0;
+    let touchLastY = 0;
 
     const handleTouchStart = (e: TouchEvent) => {
       if (embeddedRef.current) return;
@@ -919,7 +1348,9 @@ export const MiragePortfolioExperience = forwardRef<
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
       touchLastX = e.touches[0].clientX;
+      touchLastY = e.touches[0].clientY;
       stateRef.current.dragDeltaX = 0;
+      stateRef.current.scrollVelocity = 0;
     };
 
     const handleTouchMove = (e: TouchEvent) => {
@@ -928,18 +1359,44 @@ export const MiragePortfolioExperience = forwardRef<
       const curX = e.touches[0].clientX;
       const curY = e.touches[0].clientY;
       const dx = curX - touchLastX;
+      const dy = curY - touchLastY;
       const totalDy = curY - touchStartY;
       touchLastX = curX;
+      touchLastY = curY;
       stateRef.current.dragDeltaX += dx;
 
-      if (stateRef.current.isHomeMode) {
+      const st = stateRef.current;
+      if (st.workHeroBlend > 0.55) {
         if (totalDy < -45 || Math.abs(dx) > 50) {
           handlersRef.current.enterCarousel();
           stateRef.current.isDragging = false;
         }
+        return;
+      }
+
+      // Vertical swipe → ring momentum; horizontal → direct ring turn
+      if (Math.abs(dy) > Math.abs(dx)) {
+        st.scrollVelocity += dy / 700;
+        st.scrollVelocity = Math.max(-0.085, Math.min(0.085, st.scrollVelocity));
       } else {
-        stateRef.current.targetRotationY -=
-          (dx / Math.max(window.innerWidth, 1)) * Math.PI * 1.5;
+        const angleDelta =
+          (-dx / Math.max(window.innerWidth, 1)) *
+          (NUM_SCREENS - 1) *
+          RING_TURN *
+          1.15;
+        st.ringNavLock = true;
+        st.diveHandoffDone = true;
+        st.seekLocked = true;
+        st.targetRotationY += angleDelta;
+        st.currentRotationY = st.targetRotationY;
+        const ni = indexFromRingAngle(st.targetRotationY);
+        st.targetPageProgress = workProgressForCard(ni);
+        st.pageProgress = st.targetPageProgress;
+        st.workTitleLock = 1;
+        if (ni !== st.activeSlideIndex) {
+          st.activeSlideIndex = ni;
+          setActiveSlideIndex(ni);
+        }
       }
     };
 
@@ -947,21 +1404,22 @@ export const MiragePortfolioExperience = forwardRef<
       if (embeddedRef.current) return;
       if (!stateRef.current.isDragging) return;
       stateRef.current.isDragging = false;
-      if (stateRef.current.isHomeMode) return;
+      const st = stateRef.current;
+      if (st.workHeroBlend > 0.55) return;
 
-      const snapIndex = Math.round(
-        stateRef.current.targetRotationY / ANGLE_STEP
-      );
-      const normalizedIndex =
-        ((snapIndex % NUM_SCREENS) + NUM_SCREENS) % NUM_SCREENS;
-      stateRef.current.targetRotationY = snapIndex * ANGLE_STEP;
-      stateRef.current.activeSlideIndex = normalizedIndex;
-      setActiveSlideIndex(normalizedIndex);
+      const nearest = Math.round(st.targetRotationY / RING_TURN);
+      st.targetRotationY = nearest * RING_TURN;
+      const ni = wrapIndex(nearest);
+      st.targetPageProgress = workProgressForCard(ni);
+      st.pageProgress = st.targetPageProgress;
+      st.ringNavLock = true;
+      st.activeSlideIndex = ni;
+      setActiveSlideIndex(ni);
     };
 
-    const domEl = renderer.domElement;
     if (!isEmbedded) {
-      domEl.addEventListener("wheel", handleWheel as EventListener, {
+      // Window-level wheel so overlays (hero CTA, titles) never block scroll
+      window.addEventListener("wheel", handleWheel as EventListener, {
         passive: false,
       });
       pointerRoot.addEventListener("mousedown", handleMouseDown as EventListener);
@@ -972,7 +1430,24 @@ export const MiragePortfolioExperience = forwardRef<
       pointerRoot.addEventListener("touchmove", handleTouchMove as EventListener, {
         passive: true,
       });
-      window.addEventListener("touchend", handleTouchEnd as EventListener, { passive: true });
+      window.addEventListener("touchend", handleTouchEnd as EventListener, {
+        passive: true,
+      });
+      rootRef.current?.addEventListener(
+        "mouseenter",
+        handleMouseEnter as EventListener
+      );
+      rootRef.current?.addEventListener(
+        "mouseleave",
+        handleMouseLeave as EventListener
+      );
+      // Hide system cursor — custom cursor owns the pointer language
+      if (rootRef.current) rootRef.current.style.cursor = "none";
+      document.documentElement.style.setProperty(
+        "--mirage-cursor-none",
+        "none"
+      );
+      setCursorMode("default");
     }
     pointerRoot.addEventListener("mousemove", handleMouseMove as EventListener);
 
@@ -1041,15 +1516,127 @@ export const MiragePortfolioExperience = forwardRef<
       }
       animId = requestAnimationFrame(animate);
 
+      // /work: hero/dive use page progress; carousel uses unbounded ring (endless)
+      if (!river) {
+        const inCards = st.workHeroBlend < 0.08;
+        const scrubSpan = WORK_CARD_END - WORK_CARD_START;
+        const anglePerProgress =
+          ((NUM_SCREENS - 1) * RING_TURN) / Math.max(1e-6, scrubSpan);
+
+        if (!st.isDragging) {
+          if (Math.abs(st.scrollVelocity) > 0.00008) {
+            st.seekLocked = false;
+            if (inCards) {
+              // Endless ring: scroll down / NEXT walks toward Biotherm (descending index)
+              st.ringNavLock = true;
+              st.targetRotationY -= st.scrollVelocity * anglePerProgress;
+              const ni = indexFromRingAngle(st.targetRotationY);
+              if (ni !== st.activeSlideIndex) {
+                st.activeSlideIndex = ni;
+                setActiveSlideIndex(ni);
+              }
+              st.targetPageProgress = workProgressForCard(ni);
+              st.pageProgress = st.targetPageProgress;
+              st.workTitleLock = 1;
+            } else {
+              st.ringNavLock = false;
+              st.targetPageProgress = clamp01(
+                st.targetPageProgress + st.scrollVelocity
+              );
+            }
+            st.scrollVelocity *= 0.86;
+            if (Math.abs(st.scrollVelocity) < 0.00008) st.scrollVelocity = 0;
+          } else if (!st.seekLocked) {
+            if (inCards) {
+              // Soft magnetic snap on the continuous ring (wraps forever)
+              const nearest = Math.round(st.targetRotationY / RING_TURN);
+              const snapAngle = nearest * RING_TURN;
+              if (Math.abs(st.targetRotationY - snapAngle) > 0.0015) {
+                st.targetRotationY += (snapAngle - st.targetRotationY) * 0.14;
+              } else {
+                st.targetRotationY = snapAngle;
+              }
+              st.ringNavLock = true;
+              const ni = wrapIndex(nearest);
+              if (ni !== st.activeSlideIndex) {
+                st.activeSlideIndex = ni;
+                setActiveSlideIndex(ni);
+              }
+              st.targetPageProgress = workProgressForCard(ni);
+              st.pageProgress = st.targetPageProgress;
+              st.workTitleLock = 1;
+            } else if (
+              Math.abs(st.targetPageProgress - st.pageProgress) < 0.002 &&
+              st.workHeroBlend > 0.08 &&
+              st.workHeroBlend < 0.92
+            ) {
+              // Settle dive toward hero or first card — never leave camera mid-swoop
+              const snap =
+                st.workHeroBlend > 0.5 ? 0 : workProgressForCard(0);
+              st.targetPageProgress += (snap - st.targetPageProgress) * 0.12;
+            }
+          }
+        }
+
+        if (!inCards) {
+          st.pageProgress += (st.targetPageProgress - st.pageProgress) * 0.18;
+          if (Math.abs(st.targetPageProgress - st.pageProgress) < 0.0004) {
+            st.pageProgress = st.targetPageProgress;
+            st.seekLocked = false;
+          }
+        } else if (Math.abs(st.targetRotationY - st.currentRotationY) < 0.002) {
+          st.seekLocked = false;
+        }
+
+        const mapped = mapWorkProgress(st.pageProgress);
+        st.workHeroBlend = mapped.heroBlend;
+
+        if (st.workHeroBlend < 0.08) {
+          // Dive → carousel handoff: seed ring once from progress, then ring owns angle
+          if (!st.diveHandoffDone) {
+            const seed = mapped.floatIndex * RING_TURN;
+            st.currentRotationY = seed;
+            st.targetRotationY = seed;
+            st.diveHandoffDone = true;
+            st.ringNavLock = true;
+          }
+          st.workTitleLock = 1;
+          // While button/keyboard seeking, trust target angle — current lags mid-lerp
+          // and must not yank the index back (breaks continuous NEXT/PREV wraps).
+          const ni = indexFromRingAngle(
+            st.seekLocked ? st.targetRotationY : st.currentRotationY
+          );
+          if (ni !== st.activeSlideIndex) {
+            st.activeSlideIndex = ni;
+            setActiveSlideIndex(ni);
+          }
+          st.targetPageProgress = workProgressForCard(ni);
+          st.pageProgress = st.targetPageProgress;
+          // Keep ring lock forever in cards — never snap back to 0..(N-1)
+          st.ringNavLock = true;
+        } else {
+          st.diveHandoffDone = false;
+          st.workTitleLock = mapped.titleLock;
+          st.ringNavLock = false;
+          st.targetRotationY = mapped.floatIndex * RING_TURN;
+          if (st.activeSlideIndex !== mapped.idx) {
+            st.activeSlideIndex = mapped.idx;
+            setActiveSlideIndex(mapped.idx);
+          }
+        }
+
+        const inHero = st.workHeroBlend > 0.55;
+        if (st.isHomeMode !== inHero) {
+          st.isHomeMode = inHero;
+          setIsHomeMode(inHero);
+        }
+      }
+
       const inCarousel = river
         ? st.riverProgress >= 0.28 && st.riverProgress <= 0.96
-        : true;
+        : st.workHeroBlend < 0.92;
       syncVideos(st.activeSlideIndex, inCarousel);
-      const heroBlend = river
-        ? st.riverHeroBlend
-        : st.isHomeMode
-          ? 1
-          : 0;
+      const heroBlend = river ? st.riverHeroBlend : st.workHeroBlend;
       const diveT = 1 - heroBlend;
       // Sync approach from dive cut (shared float) without CustomEvents
       if (river) {
@@ -1091,7 +1678,7 @@ export const MiragePortfolioExperience = forwardRef<
           const px = st.mouseX * 10;
           const py = st.mouseY * 10;
           logoRef.current.style.transform = `translate(calc(-50% + ${px}px), calc(-50% + ${py}px)) scale(${diveScale})`;
-          const heroShow = 1 - smootherstep(0.78, 0.97, diveT);
+          const heroShow = smootherstep(0.12, 0.62, heroBlend);
           logoRef.current.style.opacity = String(heroShow);
         }
       }
@@ -1104,7 +1691,7 @@ export const MiragePortfolioExperience = forwardRef<
           heroOverlayRef.current.style.pointerEvents =
             heroShow > 0.45 ? "auto" : "none";
         } else {
-          const heroShow = 1 - smootherstep(0.78, 0.97, diveT);
+          const heroShow = smootherstep(0.08, 0.55, heroBlend);
           heroOverlayRef.current.style.opacity = String(heroShow);
           heroOverlayRef.current.style.pointerEvents =
             heroShow > 0.45 ? "auto" : "none";
@@ -1125,16 +1712,23 @@ export const MiragePortfolioExperience = forwardRef<
       }
 
       if (carouselOverlayRef.current) {
-        // Bottom nav buttons only appear when carousel is at eye level (p >= 0.54)
+        // Bottom nav buttons only appear when carousel is at eye level
         const show = river
           ? smootherstep(0.54, 0.60, st.riverProgress) * (1 - st.riverExitFade * 0.7)
-          : smootherstep(0.9, 1, diveT);
+          : smootherstep(0.15, 0.55, diveT);
+        const interactive = show > 0.45;
         carouselOverlayRef.current.style.opacity = String(show);
-        carouselOverlayRef.current.style.pointerEvents =
-          show > 0.5 ? "auto" : "none";
+        // visibility:hidden is required — children with pointer-events:auto
+        // still receive hits when the parent only has pointer-events:none
+        carouselOverlayRef.current.style.visibility = interactive
+          ? "visible"
+          : "hidden";
+        carouselOverlayRef.current.style.pointerEvents = interactive
+          ? "auto"
+          : "none";
       }
 
-      const titleLock = river ? st.riverTitleLock : diveT > 0.9 ? 1 : 0;
+      const titleLock = river ? st.riverTitleLock : st.workTitleLock;
       if (titleStageRef.current) {
         titleStageRef.current.style.left = "50%";
         titleStageRef.current.style.top = "50%";
@@ -1151,8 +1745,14 @@ export const MiragePortfolioExperience = forwardRef<
         rootRef.current.style.pointerEvents = st.riverProgress > 0.22 ? "auto" : "none";
       }
 
-      // Direct lerp — snappy, responsive, and buttery without lagging behind wheel
-      const rotLerp = river ? (diveT > 0.98 ? 0.22 : 0.26) : 0.08;
+      // Direct lerp — snappy on homepage scrub; faster while /work button-seeking
+      const rotLerp = river
+        ? diveT > 0.98
+          ? 0.22
+          : 0.26
+        : st.seekLocked
+          ? 0.28
+          : 0.16;
       st.currentRotationY +=
         (st.targetRotationY - st.currentRotationY) * rotLerp;
       if (Math.abs(st.targetRotationY - st.currentRotationY) < 0.0015) {
@@ -1207,7 +1807,7 @@ export const MiragePortfolioExperience = forwardRef<
         camBlendPos.z
       );
 
-      const camLerp = river ? 0.26 : 0.06;
+      const camLerp = river ? 0.26 : 0.12;
       currentCamPos.lerp(parallaxTarget, camLerp);
       currentLookAt.lerp(camBlendLook, camLerp);
 
@@ -1262,12 +1862,21 @@ export const MiragePortfolioExperience = forwardRef<
       wakeLoopRef.current = null;
       cancelAnimationFrame(animId);
       if (!isEmbedded) {
-        domEl.removeEventListener("wheel", handleWheel as EventListener);
+        window.removeEventListener("wheel", handleWheel as EventListener);
         pointerRoot.removeEventListener("mousedown", handleMouseDown as EventListener);
         window.removeEventListener("mouseup", handleMouseUp as EventListener);
         pointerRoot.removeEventListener("touchstart", handleTouchStart as EventListener);
         pointerRoot.removeEventListener("touchmove", handleTouchMove as EventListener);
         window.removeEventListener("touchend", handleTouchEnd as EventListener);
+        rootRef.current?.removeEventListener(
+          "mouseenter",
+          handleMouseEnter as EventListener
+        );
+        rootRef.current?.removeEventListener(
+          "mouseleave",
+          handleMouseLeave as EventListener
+        );
+        document.documentElement.style.removeProperty("--mirage-cursor-none");
       }
       pointerRoot.removeEventListener("mousemove", handleMouseMove as EventListener);
       window.removeEventListener("resize", handleResize);
@@ -1299,8 +1908,24 @@ export const MiragePortfolioExperience = forwardRef<
       ref={rootRef}
       className={`${styles.container}${
         embedded ? ` ${styles.containerEmbedded}` : ""
-      }`}
+      }${!embedded ? ` ${styles.containerCursor}` : ""}`}
     >
+      {/* Custom luxury cursor — /work only */}
+      {!embedded && (
+        <>
+          <div
+            ref={cursorGlowRef}
+            className={styles.cursorFluidGlow}
+            aria-hidden
+          />
+          <div ref={cursorRef} className={styles.customCursor} aria-hidden>
+            <div className={styles.cursorRing} />
+            <div className={styles.cursorDot} />
+            <span ref={cursorLabelRef} className={styles.cursorLabel} />
+          </div>
+        </>
+      )}
+
       {/* 3D WebGL Canvas Layer */}
       <div ref={containerRef} className={styles.canvasWrapper}>
         <canvas ref={canvasRef} className={styles.glCanvas} />
@@ -1316,15 +1941,28 @@ export const MiragePortfolioExperience = forwardRef<
       {/* Full /work page only — homepage already has SiteHeader */}
       {!embedded && (
         <header className={styles.header}>
-          <button
+          <Link
             id="brand-hero-btn"
-            type="button"
-            onClick={handleEnterHero}
+            href="/"
             className={styles.brandLink}
             aria-label="13 UTOPIA Home"
+            data-cursor="hover"
           >
             <BrandLogo variant="official" priority />
-          </button>
+          </Link>
+          <div className={styles.headerRight}>
+            {!isHomeMode && (
+              <button
+                type="button"
+                className={`${styles.navLink} ${styles.overviewLink}`}
+                onClick={handleEnterHero}
+                aria-label="Back to UTOPIANVERSE overview"
+                data-cursor="hover"
+              >
+                Overview
+              </button>
+            )}
+          </div>
         </header>
       )}
 
@@ -1332,8 +1970,9 @@ export const MiragePortfolioExperience = forwardRef<
       <div
         ref={heroOverlayRef}
         className={`${styles.heroOverlay}${
-          !embedded && !isHomeMode ? ` ${styles.heroHidden}` : ""
-        }${embedded ? ` ${styles.heroEmbedded}` : ""}`}
+          embedded ? ` ${styles.heroEmbedded}` : ""
+        }`}
+        aria-hidden={!isHomeMode}
       >
         <div
           ref={logoRef}
@@ -1356,6 +1995,8 @@ export const MiragePortfolioExperience = forwardRef<
             onClick={handleEnterCarousel}
             className={styles.scrollCta}
             aria-label="Scroll to start exploring"
+            tabIndex={isHomeMode ? 0 : -1}
+            data-cursor="hover"
           >
             <span>Scroll to start exploring</span>
             <svg
@@ -1391,9 +2032,10 @@ export const MiragePortfolioExperience = forwardRef<
       <div
         ref={carouselOverlayRef}
         className={`${styles.carouselOverlay}${
-          !embedded && isHomeMode ? ` ${styles.carouselHidden}` : ""
-        }${embedded ? ` ${styles.carouselEmbedded}` : ""}`}
-        style={embedded ? { opacity: 0 } : undefined}
+          embedded ? ` ${styles.carouselEmbedded}` : ""
+        }`}
+        style={{ opacity: 0, visibility: "hidden" }}
+        aria-hidden={isHomeMode}
       >
         <div
           ref={titleStageRef}
@@ -1427,7 +2069,6 @@ export const MiragePortfolioExperience = forwardRef<
                 type="button"
                 className={styles.embedArrowBtn}
                 onClick={handlePrevSlide}
-                disabled={activeSlideIndex <= 0}
                 aria-label={`Previous: ${prevProject.title}`}
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1451,7 +2092,6 @@ export const MiragePortfolioExperience = forwardRef<
                 type="button"
                 className={styles.embedArrowBtn}
                 onClick={handleNextSlide}
-                disabled={activeSlideIndex >= NUM_SCREENS - 1}
                 aria-label={`Next: ${nextProject.title}`}
               >
                 <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -1462,40 +2102,69 @@ export const MiragePortfolioExperience = forwardRef<
           ) : (
             <>
               <button
-                id="btn-prev-project"
                 type="button"
                 className={styles.prevButton}
                 onClick={handlePrevSlide}
                 aria-label={`Previous: ${prevProject.title}`}
+                data-cursor="hover"
               >
                 <div className={styles.navGlow} />
                 <span className={styles.navLabel}>PREV</span>
                 <span className={styles.navName}>{prevProject.title}</span>
               </button>
 
-              <a
-                href={currentProject.link || `/work`}
-                className={styles.exploreBtn}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <span>EXPLORE WORK</span>
-                <svg
-                  className={styles.exploreIcon}
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
+              <div className={styles.navCenterCluster}>
+                <button
+                  id="btn-prev-project"
+                  type="button"
+                  className={styles.arrowBtn}
+                  onClick={handlePrevSlide}
+                  aria-label={`Previous: ${prevProject.title}`}
+                  data-cursor="hover"
                 >
-                  <line x1="7" y1="17" x2="17" y2="7" />
-                  <polyline points="7 7 17 7 17 17" />
-                </svg>
-              </a>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="15 18 9 12 15 6" />
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  className={styles.exploreBtnInline}
+                  onClick={() => openProjectDetail()}
+                  data-cursor="hover"
+                  aria-label={`Open details for ${currentProject.title}`}
+                >
+                  <span>EXPLORE WORK</span>
+                  <svg
+                    className={styles.exploreIcon}
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                  >
+                    <line x1="7" y1="17" x2="17" y2="7" />
+                    <polyline points="7 7 17 7 17 17" />
+                  </svg>
+                </button>
+
+                <button
+                  id="btn-next-project"
+                  type="button"
+                  className={styles.arrowBtn}
+                  onClick={handleNextSlide}
+                  aria-label={`Next: ${nextProject.title}`}
+                  data-cursor="hover"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6" />
+                  </svg>
+                </button>
+              </div>
 
               <button
-                id="btn-next-project"
                 type="button"
                 className={styles.nextButton}
                 onClick={handleNextSlide}
                 aria-label={`Next: ${nextProject.title}`}
+                data-cursor="hover"
               >
                 <div className={styles.navGlow} />
                 <span className={styles.navLabel}>NEXT</span>
@@ -1505,6 +2174,18 @@ export const MiragePortfolioExperience = forwardRef<
           )}
         </nav>
       </div>
+
+      {!embedded && detailIndex !== null && PORTFOLIO_PROJECTS[detailIndex] ? (
+        <MirageProjectDetail
+          project={PORTFOLIO_PROJECTS[detailIndex]}
+          projects={PORTFOLIO_PROJECTS}
+          onClose={closeProjectDetail}
+          onSelect={(i) => {
+            setDetailIndex(i);
+            requestCardStep(i);
+          }}
+        />
+      ) : null}
     </div>
   );
 });
